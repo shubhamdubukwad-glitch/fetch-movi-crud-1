@@ -20,14 +20,14 @@ const spinner = document.getElementById('spinner')
 
 //backend link add//
 const BASE_URL = `https://shubham-92216-default-rtdb.asia-southeast1.firebasedatabase.app`;
-const MOVIE_URL = `${BASE_URL}/movie.json`;
+const MOVIE_URL = `${BASE_URL}/movie.json`
 
-//state array//
+// state array//
 const state = {
     movieArr: [],
     EDIT_ID: null,
 }
-//spinner show on Ui//
+// spinner show on Ui//
 function showspinner() {
     spinner.classList.remove('d-none')
 }
@@ -80,31 +80,33 @@ function readMovie(arr) {
     });
     movieContainer.innerHTML = result;
 }
-
 function fetchMovie() {
     fetch(MOVIE_URL, {
         method: "GET",
-        body: null,
         headers: {
-            "content-type": "application/json",
-            "Authorization": "TOKEN JWT FROM LS",
+            "Content-Type": "application/json"
         }
     })
-        .then(res => {
-            if (!res.ok) {
-                throw new Error('Error..')
-            }
-            return res.json()
-        })
-        .then(data => {
-            for (const key in data) {
-                data[key].id = key;
-                state.movieArr.unshift(data[key]);
-            }
-            readMovie(state.movieArr)
-        })
+    .then(res => {
+        if (!res.ok) {
+            throw new Error("Fetch failed: " + res.status);
+        }
+        return res.json();
+    })
+    .then(data => {
+        for (const key in data) {
+            data[key].id = key;
+            state.movieArr.unshift(data[key]);
+        }
+
+        readMovie(state.movieArr);
+    })
+    .catch(error => {
+        console.log("Error:", error);
+    });
 }
-fetchMovie()
+
+fetchMovie();
 // --------------------------------------------------------------ADD-MOVI----------------------------------------------------------------
 function onaddMovie(eve) {
     eve.preventDefault()
@@ -161,7 +163,7 @@ function onaddMovie(eve) {
                 title: "NEW MOVIE ADDED SUCCESSFULLY",
                 text: "In netflix new movie added succeessfully..!!",
                 icon: "success",
-                timer: 3000
+                timer: 8000
             });
             // moviForm.reset()
 
@@ -214,7 +216,7 @@ function EditMovie(ele) {
             hidespinner()
         })
 }
-// --------------------------------------------------------------UPDATE-MOVI----------------------------------------------------------------
+// // --------------------------------------------------------------UPDATE-MOVI----------------------------------------------------------------
 function onupdateMovie() {
     let update_id = state.EDIT_ID
     let update_url = `${BASE_URL}/movie/${update_id}.json`;
@@ -270,7 +272,8 @@ function onupdateMovie() {
             Swal.fire({
                 title: "Movie Card Updated successfully..!!",
                 text: "In netflix  movie card succeessfully ${updateobj.update_id}..!!",
-                icon: "success"
+                icon: "success",
+                timer:8000
             });
 
         })
@@ -281,7 +284,7 @@ function onupdateMovie() {
             hidespinner()
         })
 }
-// --------------------------------------------------------------DELETE-MOVI----------------------------------------------------------------
+// // --------------------------------------------------------------DELETE-MOVI----------------------------------------------------------------
 function removeMovie(ele) {
     let delete_id = ele.closest('.col-md-3').id;
     showspinner()
@@ -319,15 +322,15 @@ function removeMovie(ele) {
                         title: "Movie Deleted Successfully..!",
                         text: "In netflix movie removed succeessfully..!!",
                         icon: "success",
-                        timer: 3000
+                        timer: 8000
                     });
+                    hidespinner()
                 })
                 .catch(err => {
                     cl(err)
                 })
-                .finally(() => {
-                   hidespinner()
-                })
+        } else {
+            hidespinner()
         }
     });
 }
